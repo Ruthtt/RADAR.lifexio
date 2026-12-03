@@ -29,7 +29,7 @@
 #design-form>#job-status,#design-form>#cancel-job,#design-form>#error{margin:0}
 #design-range-fields>.fields{margin-top:8px}#design-range-fields>.input-meta{margin-top:5px}#design-form input[aria-invalid=true]{border-color:#c83b3b;background:#fff4f4}
 @media(max-width:760px){.app-header{padding:14px 20px}.app-title h1{font-size:21px}.input-panel{padding:22px 20px;max-height:none}.form-actions{position:static}.output-panel{padding:25px 20px}}
-html[lang="en"] #design-form .fields,html[lang="en"] #design-form .compact-policy{grid-template-columns:minmax(0,1fr)}
+#design-form .fields,#design-form .compact-policy{grid-template-columns:minmax(0,1fr)}
 
 .header-controls{margin-left:auto;display:flex;align-items:center;gap:16px;flex:none}
 .language-switch{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--sidebar)}
