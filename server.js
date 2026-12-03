@@ -5,7 +5,7 @@ const path=require('node:path');
 const crypto=require('node:crypto');
 const Radar=require('./engine');
 const {referenceStatus,runBlast}=require('./blast');
-const files={'/':['index.html','text/html'],'/index.html':['index.html','text/html'],'/styles.css':['styles.css','text/css'],'/blast-styles.css':['blast-styles.css','text/css'],'/engine.js':['engine.js','text/javascript'],'/results.css':['results.css','text/css'],'/view.js':['view.js','text/javascript'],'/app.js':['app.js','text/javascript']};
+const files={'/':['index.html','text/html'],'/index.html':['index.html','text/html'],'/styles.css':['styles.css','text/css'],'/blast-styles.css':['blast-styles.css','text/css'],'/engine.js':['engine.js','text/javascript'],'/results.css':['results.css','text/css'],'/locale.js':['locale.js','text/javascript'],'/view.js':['view.js','text/javascript'],'/app.js':['app.js','text/javascript'],'/assets/lifexio-logo.png':['assets/lifexio-logo.png','image/png']};
 const port=Number(process.env.RADAR_PORT||8765);
 const bind=process.env.RADAR_BIND||'127.0.0.1';
 const parseList=value=>String(value||'').split(',').map(x=>x.trim()).filter(Boolean);

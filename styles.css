@@ -29,3 +29,11 @@
 #design-form>#job-status,#design-form>#cancel-job,#design-form>#error{margin:0}
 #design-range-fields>.fields{margin-top:8px}#design-range-fields>.input-meta{margin-top:5px}#design-form input[aria-invalid=true]{border-color:#c83b3b;background:#fff4f4}
 @media(max-width:760px){.app-header{padding:14px 20px}.app-title h1{font-size:21px}.input-panel{padding:22px 20px;max-height:none}.form-actions{position:static}.output-panel{padding:25px 20px}}
+html[lang="en"] #design-form .fields,html[lang="en"] #design-form .compact-policy{grid-template-columns:minmax(0,1fr)}
+
+.header-controls{margin-left:auto;display:flex;align-items:center;gap:16px;flex:none}
+.language-switch{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--sidebar)}
+.language-switch a{padding:4px 9px;border-radius:6px;text-decoration:none;color:var(--muted);font-size:12px;line-height:24px;white-space:nowrap}
+.language-switch a:hover{color:#a82020}
+.language-switch a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #26273024;font-weight:600}
+.brand-logo{flex:none;display:block;line-height:0}.brand-logo img{display:block;height:43px;width:auto}@media(max-width:600px){.app-header{flex-wrap:wrap;gap:8px}.app-title{flex-basis:100%}.header-controls{margin-left:0}.brand-logo img{height:34px}.language-switch a{line-height:28px}}

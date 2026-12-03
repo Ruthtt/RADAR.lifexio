@@ -30,7 +30,7 @@ async function references(){
       const phase={downloading:'正在下载',merging:'正在合并成熟转录本',indexing:'正在建立索引',error:'建库失败',ready:'参考库检查中'};
       $('reference-status').textContent=`${ref.label} 尚未就绪${progress} · ${phase[setup?.phase]||'请运行 node setup-transcriptomes.js'}${setup?.error?'：'+setup.error:''}`;
     }
-  }catch{$('reference-status').hidden=false;$('reference-status').textContent='请通过 start.cmd 启动本地服务，并访问 http://127.0.0.1:8765；直接打开文件不能运行 BLAST。';}
+  }catch{$('reference-status').hidden=false;$('reference-status').textContent='无法连接 RADAR 服务。若在本机运行，请执行 npm start 并打开 http://127.0.0.1:8765。';}
 }
 $('design-form').addEventListener('input',invalidate);
 $('species').addEventListener('change',references);
@@ -93,7 +93,7 @@ sequenceBox.addEventListener('focus',()=>{if(sequenceBox.classList.contains('is-
 sequenceBox.addEventListener('blur',()=>{if(sequenceBox.value.trim()===''&&defaultSequence!==''){sequenceBox.value=defaultSequence;sequenceBox.dispatchEvent(new Event('input'));syncDefaultState();}});
 syncDefaultState();
 const resumeJob=document.createElement('button');
-resumeJob.type='button';resumeJob.textContent='继续查看任务';resumeJob.hidden=true;
+resumeJob.id='resume-job';resumeJob.type='button';resumeJob.textContent='继续查看任务';resumeJob.hidden=true;
 $('cancel-job').after(resumeJob);
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const statusText=message=>{$('job-status').textContent=message;};
