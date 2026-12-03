@@ -36,7 +36,8 @@
 .language-switch a{padding:4px 9px;border-radius:6px;text-decoration:none;color:var(--muted);font-size:12px;line-height:24px;white-space:nowrap}
 .language-switch a:hover{color:#a82020}
 .language-switch a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #26273024;font-weight:600}
-.brand-logo{flex:none;display:block;line-height:0}.brand-logo img{display:block;height:43px;width:auto}@media(max-width:600px){.app-header{flex-wrap:wrap;gap:8px}.app-title{flex-basis:100%}.header-controls{margin-left:0}.brand-logo img{height:34px}.language-switch a{line-height:28px}}
+.brand-logo{flex:none;display:block;line-height:0}.brand-logo img{display:block;height:47px;width:auto}@media(max-width:600px){.app-header{flex-wrap:wrap;gap:8px}.app-title{flex-basis:100%}.header-controls{margin-left:0}.brand-logo img{height:34px}.language-switch a{line-height:28px}}
+@media(min-width:761px){.app-title h1{margin-top:-8px}.app-title p{margin-bottom:-2px}}
 
 /* Setting explanations */
 #design-form .label-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
