@@ -8,7 +8,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const labels={rna_low_risk:'低配对风险 · 功能待验证',rna_offtarget_high:'检出高配对风险额外位点',rna_offtarget_medium:'检出中配对风险额外位点',rna_target_unconfirmed:'目标 RNA 对位未确认',rna_target_ambiguous:'目标基因归属有歧义',rna_incomplete:'匹配/注释结果不完整',both_unique:'两个目标均已确认',one_or_more_unconfirmed:'至少一个目标需核查'};
 function invalidate(){report=null;$('results').hidden=true;$('empty').hidden=false;$('error').hidden=true;}
 function busy(value){
-  document.querySelectorAll('#design-form input,#design-form select,#design-form textarea,#design-form button').forEach(el=>{if(el.id!=='cancel-job')el.disabled=value;});
+  document.querySelectorAll('#design-form input,#design-form select,#design-form textarea,#design-form button:not(.tip-trigger)').forEach(el=>{if(el.id!=='cancel-job')el.disabled=value;});
   $('cancel-job').hidden=!value;$('job-status').hidden=!value;
   if(!value)updateRangeControls();
 }

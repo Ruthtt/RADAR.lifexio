@@ -74,7 +74,29 @@ const radarChineseLabels = {
   "Filter by reason": "按过滤原因查看",
   "RADAR local designer v1.14 · Independent implementation based on published ADAR-Sense methods": "RADAR local designer v1.14 · 借鉴 ADAR-Sense 公开方法的本地独立实现",
   "The pairing risk index does not predict editing probability. Response also depends on RNA abundance, localization, accessibility, and ADAR activity.": "配对风险指数不是编辑概率；响应还取决于 RNA 丰度、定位、可及性及 ADAR 活性。",
-  "Language": "语言"
+  "Language": "语言",
+  "The mature transcript the sensor is designed against. A different sequence changes every candidate, the BLAST screen, and the transcript coverage.": "感知区所针对的成熟转录本。更换序列会改变全部候选、BLAST 筛查和转录本覆盖结果。",
+  "Off searches the whole input sequence. On searches only inside the start and end positions below. Windows that extend past either position are excluded.": "关闭时搜索整条输入序列。开启后只在下方的起点和终点之间搜索，越过任一端点的窗口会被排除。",
+  "First input position of the search range, 1-based and inclusive. A larger value removes candidates near the 5′ end of the input.": "搜索区间的起点，从 1 起算且包含该位置。数值调大会去掉靠近输入 5′ 端的候选。",
+  "Last input position of the search range, 1-based and inclusive. A smaller value removes candidates near the 3′ end of the input.": "搜索区间的终点，从 1 起算且包含该位置。数值调小会去掉靠近输入 3′ 端的候选。",
+  "Total length of the sensor window in nt. A different length changes which windows are scanned and which candidates pass. In Strict screening mode, only 72 and 90 nt can be selected.": "感知窗口的总长度（nt）。长度不同，扫描的窗口和通过筛选的候选都会变化。严格筛选模式下只能选择 72 和 90 nt。",
+  "Selects the human or mouse cDNA and ncRNA library for off-target matching. Each library holds different transcripts, so the same sensor can have different matches in each host.": "选择用于脱靶匹配的人或小鼠 cDNA 与 ncRNA 参考库。两个参考库包含的转录本不同，同一感知区在两种宿主中的匹配结果可能不同。",
+  "Adds layouts where the left and right arms differ in length, so the search tests more windows. The candidate count can rise sharply. Each candidate’s details show its arm split, and the top of the ranked list can stay the same.": "加入左右臂长不同的布局，搜索的窗口数量随之增加，候选数可能大幅上升。每个候选的详情会显示臂长分配，排名靠前的结果可能与关闭时相同。",
+  "Flexible repair edits extra in-frame codons up to the limit set below and keeps the windows that pass. Strict screening rejects windows that contain extra in-frame stop codons, hides the repair limits, and turns off codon repair, so fewer windows pass.": "灵活修复会在下方的上限内修改额外的同框密码子，并保留通过筛选的窗口。严格筛选会排除含有额外同框终止密码子的窗口，并隐藏修复上限和保护区设置、关闭密码子修复，通过的窗口因此减少。",
+  "Sets which central motifs can serve as the editing site. The extended set also allows GCA, TCA, and CAA, which adds candidates. These motifs are exploratory.": "设定可用作编辑位点的中心基序。扩展集另外允许 GCA、TCA 和 CAA，会增加候选数量，这些基序属于探索性选项。",
+  "Maximum number of extra codon repairs allowed in one sensor. A higher limit passes more windows, but the sensor differs from the input at more positions. Applies only in Flexible repair mode.": "单个感知区允许的额外密码子修复次数上限。上限越高，通过的窗口越多，但感知区与输入序列的差异位点也越多。仅灵活修复模式生效。",
+  "Length on each side of the central switch where codon repairs are not allowed. A larger value protects more of the sequence around the editing site, and any window that needs a repair inside this region is rejected. Applies only in Flexible repair mode.": "中心开关两侧各自禁止修复的长度。数值越大，编辑位点附近受保护的序列越多，需要在保护区内修复的窗口会被排除。仅灵活修复模式生效。",
+  "Lowest allowed GC content of the final sensor. Windows below this value are rejected, so raising it removes AT-rich windows.": "最终感知区允许的最低 GC 含量。低于该值的窗口会被排除，调高会去掉 AT 含量高的窗口。",
+  "Highest allowed GC content of the final sensor. Windows above this value are rejected, so lowering it removes GC-rich windows.": "最终感知区允许的最高 GC 含量。高于该值的窗口会被排除，调低会去掉 GC 含量高的窗口。",
+  "Sets which in-frame ATG codons are repaired in Flexible repair mode. Downstream in-frame ATG repairs only the ATGs after the central switch. All in-frame ATG repairs every ATG, as in the published ADAR-Sense method. Extra in-frame stops only keeps every ATG, so ATG codons that could start translation remain.": "设定灵活修复模式下哪些同框 ATG 会被修复。下游同框 ATG 只修复中心开关下游的 ATG。全部同框 ATG 会修复每一个 ATG，与已发表方法一致。仅额外同框终止会保留所有 ATG，因此可能起始翻译的 ATG 会保留。",
+  "Single sensor designs one target. AND places a second sensor in series, so both central switches must be edited before downstream readthrough. NOT adds miRNA binding sites to the 3′ UTR. Changing the mode clears the inputs for the other modes.": "单 sensor 只设计一个目标。AND 串联第二个 sensor，两个中心开关都编辑后下游才会连通。NOT 在 3′ UTR 中加入 miRNA 结合位点。切换模式会清空其他模式的输入。",
+  "Second mature transcript for the AND design. Each target is designed and screened separately, and the pair receives the lower of the two sensor scores.": "AND 设计使用的第二条成熟转录本。两个目标分别设计和筛查，配对的综合分取两个 sensor 中较低的分数。",
+  "miRNA binding-site DNA added to the output 3′ UTR, one site per line, each 16–200 nt. The sites change the assembled insert but are not screened by BLAST. The sequence alone does not show that the miRNA will repress the sensor.": "加入输出 3′ UTR 的 miRNA 结合位点 DNA，每行一个，每个 16–200 nt。位点会改变组装后的插入片段，但不参与 BLAST 筛查。序列本身不能说明该 miRNA 会抑制感知区。",
+  "Optional DNA placed between neighboring binding sites in the 3′ UTR, which changes the spacing between sites. Accepts A, C, G, and T up to 60 nt. Applies only in NOT mode.": "可选的 DNA 间隔，插入相邻结合位点之间，改变位点在 3′ UTR 中的距离。仅接受 A、C、G、T，最长 60 nt，只在 NOT 模式下生效。",
+  "Adds an element before the sensor. Kozak＋ATG adds GCCACC and an ATG, and translation starts at that ATG. P2A, T2A, E2A, and F2A add a 2A peptide that separates the upstream product from the sensor during translation.": "在感知区前加入元件。Kozak＋ATG 加入 GCCACC 和 ATG，翻译从该 ATG 开始。P2A、T2A、E2A、F2A 加入 2A 肽段，使翻译时上游产物与感知区产物分开。",
+  "Adds a 2A peptide after the sensor, which separates the sensor-linked product from the downstream protein during translation.": "在感知区后加入 2A 肽段，翻译时使感知区相关产物与下游蛋白分开。",
+  "Adds a 9 nt GSG linker before each selected 2A element. Has no effect when both 2A selections are None.": "在所选的每个 2A 元件前加入 9 nt 的 GSG 连接肽。上游和下游 2A 都选择“不添加”时不生效。",
+  "Explain this setting": "说明此设置"
 };
 
 const radarEnglishLabels = {
