@@ -172,7 +172,13 @@ const radarEnglishLabels = {
   '同聚物': 'Homopolymer',
   '合成筛选条件用于工程取舍，不代表已证明无功能。': 'These filters support design trade-offs. Function has not been experimentally ruled out.',
   '无该类别的保留明细。': 'No retained details for this category.',
-  '没有被序列规则过滤的窗口。': 'No windows were rejected by the sequence filters.'
+  '没有被序列规则过滤的窗口。': 'No windows were rejected by the sequence filters.',
+  '未通过序列规则，未进行 BLAST，也未计算推荐评分。': 'Failed the sequence rules. BLAST and the recommendation score were not calculated.',
+  '原始目标窗口 · 5′→3′': 'Original target window · 5′→3′',
+  '未通过筛选的诊断感知区 · 5′→3′': 'Rejected diagnostic sensor · 5′→3′',
+  '中央 TAG': 'Central TAG',
+  '目标中心基序': 'Target central motif',
+  '该窗口未完成有效感知区构建。': 'A valid sensor could not be built for this window.'
 };
 
 const radarEnglishPatterns = [
@@ -207,6 +213,20 @@ const radarEnglishPatterns = [
   [/^保留前 (\d+) \/ (\d+) 个窗口的详细记录；以下筛选仅包含这些明细，统计包含全部窗口。$/, 'Details retained for the first $1 of $2 windows. The filters apply to retained records and the totals cover all windows.'],
   [/^(\d+ \/ \d+) 页$/, 'Page $1'],
   [/^(?:两侧不足) (\d+) · 额外终止 (\d+) · 保护区需修复 (\d+) · 修复超限 (\d+) · 阅读框\/元件 (\d+) · GC (\d+) · 同聚物 (\d+)。统计按每个窗口最先触发的规则计一次；同一窗口可有多项合成不合格原因。$/, 'Insufficient flanks $1 · Extra stop $2 · Protected-region repair $3 · Repair limit $4 · Frame/element $5 · GC $6 · Homopolymer $7. Each window is counted under its first failing rule.'],
+  [/^(?:指定区间 (\d+–\d+)|输入)两侧不足：左侧缺 (\d+) nt，右侧缺 (\d+) nt。完整窗口须位于(?:指定区间|输入序列)内。$/, (_, range, left, right) => `${range ? `Design range ${range}` : 'Input'} lacks flanking sequence: ${left} nt missing on the left and ${right} nt on the right. A complete window must fit inside ${range ? 'the design range' : 'the input sequence'}.`],
+  [/^严格模式下存在额外同框终止密码子，反向互补感知链起点：(.+)（1-based）。$/, 'Strict screening found extra in-frame stop codons at reverse-complement sensor start positions $1 (1-based).'],
+  [/^中央密码子两侧各 (\d+) nt 的保护区内需要修复，反向互补感知链密码子起点：(.+)（1-based）。当前策略不放行也不强改保护区，请改选窗口或位点。$/, (_, flank, starts) => `Repairs are needed inside the ${flank} nt protected region on each side of the central codon, at reverse-complement sensor codon starts ${starts.split('、').join(', ')} (1-based). This setting neither passes nor edits the protected region. Choose a different window or site.`],
+  [/^目标窗口 (\d+–\d+)$/, 'Target window $1'],
+  [/^· (\d+) nt · 目标臂 (\d+)\/(\d+) nt$/, '· $1 nt · Target arms $2/$3 nt'],
+  [/^(全部|两侧不足|额外终止|保护区修复|修复超限|阅读框 \/ 元件|同聚物) (\d+)$/, (_, label, count) => `${radarEnglishLabels[label]} ${count}`],
+  [/^需要修复 (\d+) 处，超过上限 (\d+) 处。$/, 'Needs $1 repairs, which exceeds the limit of $2.'],
+  [/^最终感知区 GC (.+)%，不在 (.+)–(.+)% 范围。$/, 'Final sensor GC $1%, outside the $2–$3% range.'],
+  [/^最长同聚物 (\d+) nt，超过上限 (\d+) nt。$/, 'Longest homopolymer is $1 nt, above the $2 nt limit.'],
+  [/^所有 ≥4 nt 同聚物累计 (\d+) nt，超过上限 (\d+) nt。$/, 'Homopolymers of 4 nt or more total $1 nt, above the $2 nt limit.'],
+  [/^下游同框 AUG 可能绕过 UAG 起始；按定向工程策略移除该 AUG。$/, 'A downstream in-frame AUG could bypass the UAG start. The current policy removes this AUG.'],
+  [/^按 ADAR-Sense 论文复现策略处理额外同框 ATG。$/, 'Extra in-frame ATG codons are handled with the ADAR-Sense paper reproduction policy.'],
+  [/^避免上游提前终止，保留核糖体到达中央开关的同框路径。$/, 'Avoids an early upstream stop and keeps the in-frame path to the central switch.'],
+  [/^避免开关编辑后在下游再次同框终止。$/, 'Avoids a second in-frame stop downstream after switch editing.'],
   [/^指定区间 (\d+–\d+) 内/, 'In range $1, '],
   [/^输入序列中/, 'In the input sequence, '],
   [/未找到所选中心基序 (.+)。可扩大区间或检查基序选项。$/, 'no selected central motif ($1) was found. Widen the range or check the motif settings.'],
