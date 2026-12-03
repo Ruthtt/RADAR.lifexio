@@ -10,7 +10,7 @@
 <body>
   <header class="app-header">
     <a class="brand-logo" href="?lang=en" aria-label="LIFEXIO home"><img src="/assets/lifexio-logo.png" alt="LIFEXIO" width="150" height="43"></a>
-    <div class="app-title"><h1>RADAR · ADAR RNA Sensor Designer</h1><p>Endogenous RNA sensing · Transcript matching and off-target screening</p></div>
+    <div class="app-title"><h1>RADAR: ADAR RNA Sensor Designer</h1><p>Endogenous RNA sensing · Transcript matching and off-target screening</p></div>
     <div class="header-controls">
       <span class="local"><span aria-hidden="true">●</span> Local engine</span>
       <nav class="language-switch" aria-label="Language">
@@ -52,7 +52,7 @@
             <div><div class="label-row"><label for="max-gc">Max. GC %</label><span class="tip"><button type="button" class="tip-trigger" aria-label="Explain this setting" aria-describedby="tip-max-gc">i</button><span class="tip-bubble" id="tip-max-gc" role="tooltip">Highest allowed GC content of the final sensor. Windows above this value are rejected, so lowering it removes GC-rich windows.</span></span></div><input id="max-gc" type="number" min="0" max="100" step="0.1" value="80" required></div>
           </div>
           <div class="compact-policy"><div class="label-row"><label for="atg-policy">Codon repair</label><span class="tip"><button type="button" class="tip-trigger" aria-label="Explain this setting" aria-describedby="tip-atg-policy">i</button><span class="tip-bubble" id="tip-atg-policy" role="tooltip">Sets which in-frame ATG codons are repaired in Flexible repair mode. Downstream in-frame ATG repairs only the ATGs after the central switch. All in-frame ATG repairs every ATG, as in the published ADAR-Sense method. Extra in-frame stops only keeps every ATG, so ATG codons that could start translation remain.</span></span></div><select id="atg-policy"><option value="downstream_atg">Downstream in-frame ATG + extra stops</option><option value="all_atg">All in-frame ATG + extra stops</option><option value="stops_only">Extra in-frame stops only</option></select></div>
-          <p class="input-meta">Homopolymers: ≤5 nt per run and ≤10 nt total across runs of ≥4 nt.</p>
+          <p class="input-meta">Homopolymers: ≤5 nt per run, ≤10 nt total in runs ≥4 nt.</p>
         </section>
         <section class="parameter-section" id="assembly-options" aria-label="Flanking elements">
           <div class="compact-policy"><div class="label-row"><label for="logic-mode">Logic mode</label><span class="tip"><button type="button" class="tip-trigger" aria-label="Explain this setting" aria-describedby="tip-logic-mode">i</button><span class="tip-bubble" id="tip-logic-mode" role="tooltip">Single sensor designs one target. AND places a second sensor in series, so both central switches must be edited before downstream readthrough. NOT adds miRNA binding sites to the 3′ UTR. Changing the mode clears the inputs for the other modes.</span></span></div><select id="logic-mode"><option value="single" selected>Single sensor (default)</option><option value="and">AND: Two sensors in series</option><option value="not">NOT: Add miRNA repression sites</option></select></div>

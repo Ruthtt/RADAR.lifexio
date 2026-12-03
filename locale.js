@@ -2,7 +2,7 @@
 
 const radarChineseLabels = {
   "RADAR · RNA Sensor Design": "RADAR · RNA 感知区设计",
-  "RADAR · ADAR RNA Sensor Designer": "RADAR：ADAR RNA 感知器设计",
+  "RADAR: ADAR RNA Sensor Designer": "RADAR：ADAR RNA 感知器设计",
   "Endogenous RNA sensing · Transcript matching and off-target screening": "内源 RNA 驱动的表达开关 · 成熟转录本配对与潜在脱靶筛查",
   "Local engine": "本机运行",
   "Sequence and settings": "序列与选项",
@@ -34,7 +34,7 @@ const radarChineseLabels = {
   "Downstream in-frame ATG + extra stops": "下游同框 ATG＋额外终止",
   "All in-frame ATG + extra stops": "全部同框 ATG＋额外终止",
   "Extra in-frame stops only": "仅额外同框终止",
-  "Homopolymers: ≤5 nt per run and ≤10 nt total across runs of ≥4 nt.": "同聚物：最长 ≤5 nt，≥4 nt 累计 ≤10 nt。",
+  "Homopolymers: ≤5 nt per run, ≤10 nt total in runs ≥4 nt.": "同聚物：最长 ≤5 nt，≥4 nt 累计 ≤10 nt。",
   "Flanking elements": "上下游元件",
   "Logic mode": "逻辑构型",
   "Single sensor (default)": "单 sensor（默认）",
