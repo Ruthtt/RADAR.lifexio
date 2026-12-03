@@ -3,6 +3,7 @@ const http=require('node:http');
 const fs=require('node:fs');
 const path=require('node:path');
 const crypto=require('node:crypto');
+const zlib=require('node:zlib');
 const Radar=require('./engine');
 const {referenceStatus,runBlast}=require('./blast');
 const files={'/':['index.html','text/html'],'/index.html':['index.html','text/html'],'/styles.css':['styles.css','text/css'],'/blast-styles.css':['blast-styles.css','text/css'],'/engine.js':['engine.js','text/javascript'],'/results.css':['results.css','text/css'],'/locale.js':['locale.js','text/javascript'],'/view.js':['view.js','text/javascript'],'/app.js':['app.js','text/javascript'],'/assets/lifexio-logo.png':['assets/lifexio-logo.png','image/png']};
@@ -48,6 +49,13 @@ function composeAnd(first, second){
   return report;
 }
 function json(res,status,body){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(body));}
+// Job results can exceed 2 MB of JSON. Gzip cuts that to about one tenth, so status polls finish within the browser's request timeout.
+function jsonCompressed(req,res,status,body){
+  const acceptsGzip=/\bgzip\b/.test(req.headers['accept-encoding']||'');
+  if(!acceptsGzip){json(res,status,body);return;}
+  res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Content-Encoding':'gzip','Vary':'Accept-Encoding','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+  res.end(zlib.gzipSync(JSON.stringify(body)));
+}
 async function readJSON(req){
   if(!req.headers['content-type']?.startsWith('application/json'))throw new Error('请求必须使用 application/json。');
   const chunks=[];let bytes=0;
@@ -94,7 +102,7 @@ const server=http.createServer(async(req,res)=>{
       const job=jobs.get(route.slice('/api/jobs/'.length));
       if(!job){json(res,404,{error:'任务不存在或已过期。'});return;}
       if(req.method==='DELETE'){if(job.status==='running'){job.status='cancelled';job.controller.abort();}json(res,200,{status:job.status});return;}
-      if(req.method==='GET'){json(res,200,{id:job.id,status:job.status,message:job.message,error:job.error,result:job.status==='completed'?job.result:undefined});return;}
+      if(req.method==='GET'){jsonCompressed(req,res,200,{id:job.id,status:job.status,message:job.message,error:job.error,result:job.status==='completed'?job.result:undefined});return;}
     }
     const item=files[route];
     if(!item||!['GET','HEAD'].includes(req.method)){json(res,404,{error:'Not found'});return;}
