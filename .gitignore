@@ -1,0 +1,13 @@
+/data/
+/tools/
+/outputs/
+/node_modules/
+__pycache__/
+*.py[cod]
+*.bak-codex
+.env
+.env.*
+!.env.example
+/deploy/radar.env
+*.pem
+*.ppk

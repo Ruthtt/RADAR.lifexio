@@ -1,0 +1,8 @@
+{
+  "name": "radar-local-designer",
+  "version": "1.14.0",
+  "private": true,
+  "description": "Offline RADAR RNA sensor core sequence candidate designer",
+  "scripts": { "start": "node server.js", "setup": "node setup-transcriptomes.js", "setup:transcripts": "node setup-transcriptomes.js", "setup:genomes": "node setup-references.js", "setup:annotations": "node setup-annotations.js", "setup:structure": "node setup-structure.js", "test": "node --test" },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <title>RADAR · RNA 感知区设计</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="blast-styles.css"><link rel="stylesheet" href="results.css">
+  <script src="engine.js" defer></script><script src="view.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-title"><h1>RADAR：ADAR RNA 感知器设计</h1><p>内源 RNA 驱动的表达开关 · 成熟转录本配对与潜在脱靶筛查</p></div>
+    <span class="local"><span aria-hidden="true">●</span> 本机运行</span>
+  </header>
+  <main class="workspace">
+    <aside id="parameter-panel" class="input-panel" aria-label="序列与选项">
+      <form id="design-form">
+        <section class="sequence-input" aria-label="目标输入">
+          <label for="sequence">目标序列 <span>5′ → 3′</span></label>
+          <textarea id="sequence" rows="4" spellcheck="false" required placeholder="粘贴单条 FASTA 或正向 RNA / DNA 序列">GCTCTCTGCTCCTCCTGTTCGACAGTCAGCCGCATCTTCTTTTGCGTCGCCAGCCGAGCCACATCGCTCAGACACCATGGGGAAGGTGAAGGTCGGAGTCAACGGATTTGGTCGTATTGGGCGCCTGGTCACCAGGGCTGCTTTTAACTCTGGTAAAGTGGATATTGTTGCCATCAATGACCCCTTCATTGACCTCAACTACATGGTTTACATGTTCCAATATGATTCCACCCATGGCAAATTCCATGGCACCGTCAAGGCTGAGAACGGGAAGCTTGTCATCAATGGAAATCCCATCACCATCTTCCAGGAGCGAGATCCCTCCAAAATCAAGTGGGGCGATGCTGGCGCTGAGTACGTCGTGGAGTCCACTGGCGTCTTCACCACCATGGAGAAGGCTGGGGCTCATTTGCAGGGGGGAGCCAAAAGGGTCATCATCTCTGCCCCCTCTGCTGATGCCCCCATGTTCGTCATGGGTGTGAACCATGAGAAGTATGACAACAGCCTCAAGATCATCAGCAATGCCTCCTGCACCACCAACTGCTTAGCACCCCTGGCCAAGGTCATCCATGACAACTTTGGTATCGTGGAAGGACTCATGACCACAGTCCATGCCATCACTGCCACCCAGAAGACTGTGGATGGCCCCTCCGGGAAACTGTGGCGTGATGGCCGCGGGGCTCTCCAGAACATCATCCCTGCCTCTACTGGCGCTGCCAAGGCTGTGGGCAAGGTCATCCCTGAGCTGAACGGGAAGCTCACTGGCATGGCCTTCCGTGTCCCCACTGCCAACGTGTCAGTGGTGGACCTGACCTGCCGTCTAGAAAAACCTGCCAAATATGATGACATCAAGAAGGTGGTGAAGCAGGCGTCGGAGGGCCCCCTCAAGGGCATCCTGGGCTACACTGAGCACCAGGTGGTCTCCTCTGACTTCAACAGCGACACCCACTCCTCCACCTTTGACGCTGGGGCTGGCATTGCCCTCAACGACCACTTTGTCAAGCTCATTTCCTGGTATGACAACGAATTTGGCTACAGCAACAGGGTGGTGGACCTCATGGCCCACATGGCCTCCAAGGAGTAAGACCCCTGGACCACCAGCCCCAGCAAGAGCACAAGAGGAAGAGAGAGACCCTCACTGCTGGGGAGTCCCTGCCACACTCAGTCCCCCACCACACTGAATCTCCCCTCCTCACAGTTGCCATGTAGACCCCTTGAAGAGGGGAGGGGCCTAGGGAGCCGCACCTTGTCATGTACCATCAATAAAGTACCCTGTGCTCAACCA</textarea>
+          <p class="input-meta" id="sequence-length">单条 FASTA · 最多 200,000 nt</p>
+          <label class="check-row" for="limit-design-range"><input id="limit-design-range" type="checkbox" aria-controls="design-range-fields">限定设计区间</label>
+          <div id="design-range-fields" hidden>
+            <div class="fields"><div><label for="range-start">起点</label><input id="range-start" type="text" inputmode="numeric" value="1" autocomplete="off" aria-describedby="design-range-note" disabled></div><div><label for="range-end">终点</label><input id="range-end" type="text" inputmode="numeric" placeholder="输入终点" autocomplete="off" aria-describedby="design-range-note" disabled></div></div>
+            <p class="input-meta" id="design-range-note">原始输入坐标，从 1 起算、包含两端；完整感知窗口须在区间内。</p>
+          </div>
+          <div class="fields">
+            <div><label for="lengths">感知长度 / nt</label><select id="lengths" required><option>72</option><option>75</option><option>78</option><option>81</option><option>84</option><option>87</option><option selected>90</option><option>93</option><option>96</option><option>99</option><option>102</option><option>105</option><option>108</option><option>111</option><option>114</option><option>117</option><option>120</option><option>123</option><option>126</option><option>129</option><option>132</option><option>135</option><option>138</option><option>141</option><option>144</option><option>147</option><option>150</option><option>153</option>
+          </select></div>
+            <div><label for="species">宿主参考库</label><select id="species"><option value="human">人 · cDNA + ncRNA</option><option value="mouse">小鼠 · cDNA + ncRNA</option></select></div>
+          </div>
+          <label class="check-row" for="asymmetric-arms"><input id="asymmetric-arms" type="checkbox">允许左右臂长不同</label>
+        </section>
+        <section class="parameter-section" aria-label="序列规则">
+          <div class="fields">
+            <div><label for="design-mode">设计模式</label><select id="design-mode"><option value="adar_sense">灵活修复 · 2026</option><option value="classic">严格筛选</option></select></div>
+            <div><label for="motifs">中心基序</label><select id="motifs"><option value="CCA">CCA</option><option value="CCA,GCA,TCA,CAA">CCA + 扩展基序（探索）</option></select></div>
+          </div>
+          <div id="flexible-options" class="fields">
+            <div><label for="max-repairs">额外修复上限</label><input id="max-repairs" type="number" min="0" max="20" step="1" value="5" required></div>
+            <div><label for="protected-flank">单侧保护 / nt</label><input id="protected-flank" type="number" min="0" max="120" step="3" value="12" required></div>
+          </div>
+          <div class="fields">
+            <div><label for="min-gc">GC 下限 %</label><input id="min-gc" type="number" min="0" max="100" step="0.1" value="35" required></div>
+            <div><label for="max-gc">GC 上限 %</label><input id="max-gc" type="number" min="0" max="100" step="0.1" value="80" required></div>
+          </div>
+          <div class="compact-policy"><label for="atg-policy">密码子修复</label><select id="atg-policy"><option value="downstream_atg">下游同框 ATG＋额外终止</option><option value="all_atg">全部同框 ATG＋额外终止</option><option value="stops_only">仅额外同框终止</option></select></div>
+          <p class="input-meta">同聚物：最长 ≤5 nt，≥4 nt 累计 ≤10 nt。</p>
+        </section>
+        <section class="parameter-section" id="assembly-options" aria-label="上下游元件">
+          <div class="compact-policy"><label for="logic-mode">逻辑构型</label><select id="logic-mode"><option value="single" selected>单 sensor（默认）</option><option value="and">AND：串联两个 sensor</option><option value="not">NOT：加入 miRNA 抑制位点</option></select></div>
+          <div id="and-options" hidden>
+            <label for="sequence-2">AND 第二条目标序列 <span>5′ → 3′</span></label>
+            <textarea id="sequence-2" rows="3" spellcheck="false" placeholder="粘贴第二条成熟转录本或单条 FASTA"></textarea>
+            <p class="input-meta">两条目标分别设计并做成熟转录本筛查，再按评分配对串联；两个中心开关都编辑后才连通下游。</p>
+          </div>
+          <div id="not-options" hidden>
+            <label for="mirna-sites">NOT miRNA 结合位点 DNA <span>每行一个，5′ → 3′</span></label>
+            <textarea id="mirna-sites" rows="3" spellcheck="false" placeholder="输入 16–200 nt 的 MRE DNA 序列，每行一个"></textarea>
+            <div class="compact-policy"><label for="mirna-spacer">位点间隔 DNA</label><input id="mirna-spacer" type="text" value="" placeholder="可选，如 GCGC" spellcheck="false"></div>
+            <p class="input-meta">位点会加入输出 3′ UTR；只作组装记录，不从 miRNA 名称推断活性，也不计入 RADAR 感知区 BLAST。</p>
+          </div>
+          <div class="fields">
+            <div><label for="upstream-2a">感知区上游</label><select id="upstream-2a"><option value="none">不添加</option><option value="kozak_atg">Kozak＋ATG</option><option>P2A</option><option>T2A</option><option>E2A</option><option>F2A</option></select></div>
+            <div><label for="downstream-2a">感知区下游</label><select id="downstream-2a"><option value="none">不添加</option><option>P2A</option><option>T2A</option><option>E2A</option><option>F2A</option></select></div>
+          </div>
+          <p id="upstream-start-note" class="input-meta" hidden>GCCACC＋ATG · 从感知区起始翻译时使用；+4 位保留后续序列。</p>
+          <label class="check-row" for="two-a-linker"><input id="two-a-linker" type="checkbox" checked>为所选 2A 添加 GSG 连接肽</label>
+        </section>
+        <div class="form-actions">
+          <p id="reference-status" class="input-meta" role="status" hidden></p>
+          <button id="submit" class="primary" type="submit">生成感知序列并匹配</button>
+        </div>
+        <p id="job-status" class="small" role="status" hidden></p><button id="cancel-job" type="button" hidden>取消匹配</button>
+        <p id="error" class="error" role="alert" tabindex="-1" hidden></p>
+      </form>
+    </aside>
+    <section class="output-panel" aria-label="设计结果">
+      <div id="empty" class="quick-start">
+        <h2>快速开始</h2>
+        <p>粘贴目标转录本，选择参考库与感知长度，生成候选序列。</p>
+        <ol>
+          <li>粘贴成熟 RNA 的正向序列或单条 FASTA。</li>
+          <li>在下拉菜单中选择 72–153 nt 的感知窗口长度。</li>
+            <li>可限定设计区间、勾选不同左右臂长，调整修复上限和中心保护区。</li>
+          <li>按需选择上游 Kozak＋ATG 或 2A、下游 2A，添加过程会显示在右侧设计步骤中。</li>
+          <li>选择人或小鼠成熟转录本库，点击“生成感知序列并匹配”。</li>
+        </ol>
+        <p>结果将在这里显示：推荐评分、感知 DNA、逐步修改记录、BLAST 位点及过滤原因。点击任意 DNA 序列即可复制。</p>
+        <div class="guide-note">用整条输入识别目标基因，以最终感知区检查潜在脱靶，并标注转录本覆盖、CDS/UTR、错配及旁观者 A。综合评分纳入 RNA 结构、目标结合、低背景线索与输出通路。结构计算未完成时显示分数区间；结构权重为未标定工程规则，不预测实际编辑率。</div>
+      </div>
+      <div id="results" hidden>
+        <div class="output-heading"><h2>设计结果</h2><span class="tag">核心感知区 DNA · 5′ → 3′</span></div>
+        <div id="logic-summary" class="notice" hidden></div>
+        <div id="stats" class="stats" aria-live="polite"></div>
+        <div id="length-summary" class="table-scroll"></div>
+        <section id="target-map" class="target-map" aria-label="输入序列与感知位点"></section>
+        <div id="no-candidates" class="notice" hidden></div><div id="candidate-list"></div><div id="pager" class="pager" hidden><button id="previous" type="button">上一页</button><span id="page-info"></span><button id="next" type="button">下一页</button></div>
+        <section class="filter-panel" aria-labelledby="filter-heading">
+          <div class="filter-heading"><h3 id="filter-heading">被过滤的窗口</h3><span id="rejected-count" class="small"></span></div>
+          <p id="filter-summary" class="small"></p>
+          <p id="rejection-scope" class="small"></p>
+          <div id="rejection-filters" class="filter-chips" aria-label="按过滤原因查看"></div>
+          <div id="rejected-list"></div>
+          <div id="rejected-pager" class="pager" hidden><button id="rejected-previous" type="button">上一页</button><span id="rejected-page-info"></span><button id="rejected-next" type="button">下一页</button></div>
+        </section>
+      </div>
+      <div id="copy-status" class="copy-status" role="status" aria-live="polite" hidden></div>
+      <footer>RADAR local designer v1.14 · 借鉴 ADAR-Sense 公开方法的本地独立实现<br>配对风险指数不是编辑概率；响应还取决于 RNA 丰度、定位、可及性及 ADAR 活性。</footer>
+    </section>
+  </main>
+</body></html>
