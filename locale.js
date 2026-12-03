@@ -2,7 +2,7 @@
 
 const radarChineseLabels = {
   "RADAR · RNA Sensor Design": "RADAR · RNA 感知区设计",
-  "RADAR: ADAR RNA Sensor Designer": "RADAR：ADAR RNA 感知器设计",
+  "RADAR: ADAR RNA Sensor Designer": "RADAR: ADAR RNA 感知器设计",
   "Endogenous RNA sensing · Transcript matching and off-target screening": "内源 RNA 驱动的表达开关 · 成熟转录本配对与潜在脱靶筛查",
   "Local engine": "本机运行",
   "Sequence and settings": "序列与选项",
