@@ -6,7 +6,10 @@
 .app-title h1{font-size:28px}.app-title p{font-size:12px;line-height:18px;margin:4px 0 0}
 /* Keep form controls the same width when status messages add a scrollbar. */
 .input-panel{padding:18px 24px;top:var(--header-height);max-height:calc(100vh - var(--header-height));scrollbar-gutter:stable}
-#design-form{display:flex;flex-direction:column;gap:12px}
+#design-form{display:flex;flex-direction:column;gap:0}
+#design-form>section{display:flex;flex-direction:column;gap:12px;margin:0;padding:16px 0}
+#design-form>section:first-child{padding-top:0}
+#design-form #design-range-fields,#design-form #and-options,#design-form #not-options{display:flex;flex-direction:column;gap:12px}
 #design-form label{margin:0 0 6px;font-size:12px;font-weight:500;line-height:1.4;color:#4a5260}
 #design-form input:not([type=checkbox]),#design-form select{min-height:34px;padding:6px 10px;font-size:12px;border:1px solid #e0e3e9;border-radius:7px}
 #design-form input:hover,#design-form select:hover,#design-form textarea:hover{border-color:#bfc5d0}
@@ -14,22 +17,19 @@
 #design-form textarea{display:block;min-height:80px;height:80px;padding:10px 11px;line-height:1.6;border:1px solid #e0e3e9;border-radius:7px}
 #design-form textarea.is-default{color:rgba(38,39,48,.42)}
 #design-form .fields{gap:12px}
-.sequence-input>.fields{margin-top:12px}
 #design-form .check-row{display:flex;align-items:center;gap:8px;line-height:1.5;margin:0;cursor:pointer}
-#design-form .sequence-input>.check-row{margin-top:12px}
 #design-form input[type=checkbox]{width:15px;height:15px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--accent);cursor:pointer}
-.parameter-section{display:grid;gap:10px;border-top:1px solid #dde1e8;margin:0;padding-top:12px}
-#design-form .input-meta{font-size:10px;line-height:1.6;margin:0;color:#7a828f}
-#design-form .sequence-input>.input-meta{margin-top:6px}
-.compact-policy{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}
+.parameter-section{border-top:1px solid #dde1e8}
+#design-form .input-meta{font-size:10px;line-height:1.6;margin:-4px 0 0;color:#7a828f}
+.compact-policy{display:block}
 #design-form .compact-policy label{margin:0;white-space:nowrap}
 .form-actions{position:sticky;bottom:-18px;background:var(--sidebar);padding:8px 0 4px;margin-top:0;border-top:1px solid #dde1e8;z-index:2}
 .form-actions .primary{margin-top:8px;min-height:40px;padding:9px 10px;border-radius:7px}
 #reference-status{min-height:0}
-#design-form>#job-status,#design-form>#cancel-job,#design-form>#error{margin:0}
-#design-range-fields>.fields{margin-top:8px}#design-range-fields>.input-meta{margin-top:5px}#design-form input[aria-invalid=true]{border-color:#c83b3b;background:#fff4f4}
+#design-form>#job-status,#design-form>#cancel-job,#design-form>#error{margin:12px 0 0}
+#design-form input[aria-invalid=true]{border-color:#c83b3b;background:#fff4f4}
 @media(max-width:760px){.app-header{padding:14px 20px}.app-title h1{font-size:21px}.input-panel{padding:22px 20px;max-height:none}.form-actions{position:static}.output-panel{padding:25px 20px}}
-#design-form .fields,#design-form .compact-policy{grid-template-columns:minmax(0,1fr)}
+#design-form .fields{grid-template-columns:minmax(0,1fr)}
 
 .header-controls{margin-left:auto;display:flex;align-items:center;gap:16px;flex:none}
 .language-switch{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--sidebar)}
@@ -42,9 +42,9 @@
 /* Setting explanations */
 #design-form .label-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 #design-form .label-row label{margin:0;flex:1 1 auto;min-width:0}
+#design-form .label-row label span{margin-left:8px}
 #design-form .check-line{display:flex;align-items:center;gap:8px}
 #design-form .check-line .check-row{flex:1 1 auto;min-width:0}
-#design-form .sequence-input>.check-line{margin-top:12px}
 #design-form .tip{position:relative;display:inline-flex;flex:none}
 #design-form .tip-trigger{width:18px;height:18px;min-height:0;padding:0;border-radius:50%;border:1px solid #aab1bd;background:#fff;color:#4a5260;font:italic 600 11px/1 Georgia,serif;cursor:help}
 #design-form .tip-trigger:hover{color:#d63838;border-color:var(--accent);background:#fff}
