@@ -312,15 +312,33 @@ function render(){
   $('pager').hidden=pages<2;$('page-info').textContent=`${page+1} / ${pages} 页`;$('previous').disabled=page===0;$('next').disabled=page+1>=pages;
 }
 let copyStatusTimer;
+function legacyCopy(text){
+  const fallback=document.createElement('textarea');
+  fallback.value=text;
+  fallback.setAttribute('readonly','');
+  fallback.style.position='fixed';fallback.style.left='-9999px';fallback.style.top='0';fallback.style.opacity='0';
+  document.body.appendChild(fallback);
+  fallback.focus();fallback.select();fallback.setSelectionRange(0,fallback.value.length);
+  let copied=false;
+  try{copied=document.execCommand('copy');}catch{}
+  fallback.remove();
+  return copied;
+}
+async function writeClipboardText(text){
+  if(legacyCopy(text))return true;
+  if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+    try{await navigator.clipboard.writeText(text);return true;}catch{}
+  }
+  return false;
+}
 async function copySequence(event){
   const sequence=event.target.closest('.copyable-sequence');if(!sequence)return;
   if(event.type==='keydown'&&!['Enter',' '].includes(event.key))return;
   event.preventDefault();event.stopPropagation();
   const dna=sequence.textContent;
-  try{
-    await navigator.clipboard.writeText(dna);
+  if(await writeClipboardText(dna)){
     $('copy-status').textContent=`已复制 ${dna.length} nt DNA 序列`;
-  }catch{$('copy-status').textContent='复制失败，请选中序列手动复制。';}
+  }else{$('copy-status').textContent='复制失败，请选中序列手动复制。';}
   $('copy-status').hidden=false;clearTimeout(copyStatusTimer);
   copyStatusTimer=setTimeout(()=>{$('copy-status').hidden=true;},2500);
 }
