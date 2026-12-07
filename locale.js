@@ -1,6 +1,8 @@
 "use strict";
 
 const radarChineseLabels = {
+  "SenseRNA: RNA Programming Sensor Design System": "SenseRNA:RNA感知编程智能设计系统",
+  "SenseRNA local designer v1.14 · Independent implementation based on published ADAR-Sense methods": "SenseRNA 本地设计器 v1.14 · 借鉴 ADAR-Sense 公开方法的独立实现",
   "RADAR · RNA Sensor Design": "RADAR · RNA 感知区设计",
   "RADAR: ADAR RNA Sensor Designer": "RADAR: ADAR RNA 感知器设计",
   "Endogenous RNA sensing · Transcript matching and off-target screening": "内源 RNA 驱动的表达开关 · 成熟转录本配对与潜在脱靶筛查",

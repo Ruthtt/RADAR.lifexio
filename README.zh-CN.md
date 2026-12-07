@@ -1,14 +1,14 @@
-# RADAR 内源 RNA 感知区设计器
+# SenseRNA:RNA感知编程智能设计系统
 
 <p align="center"><img src="assets/lifexio-logo.png" alt="LIFEXIO" width="300"></p>
 
 [English](README.md) · 简体中文
 
-[打开 RADAR 网页](http://119.29.207.251/?lang=zh-CN)
+[打开 SenseRNA 网页](http://119.29.207.251/?lang=zh-CN)
 
-RADAR 用于设计内源 RNA 感知区。ADAR（RNA 特异性腺苷脱氨酶）可把目标成熟 RNA 中的一个 A 编辑为 I，编辑后下游的报告基因或效应基因翻译开启。网页输入目标序列，生成可插入现有表达载体的感知区 DNA 候选，并用 BLAST+ 与所选人或小鼠成熟转录本库比对，筛查脱靶。
+SenseRNA 用于设计内源 RNA 感知区。ADAR（RNA 特异性腺苷脱氨酶）可把目标成熟 RNA 中的一个 A 编辑为 I，编辑后下游的报告基因或效应基因翻译开启。网页输入目标序列，生成可插入现有表达载体的感知区 DNA 候选，并用 BLAST+ 与所选人或小鼠成熟转录本库比对，筛查脱靶。
 
-序列只发送到本机或本服务器上的 RADAR 服务，BLAST 临时查询文件在每次任务结束后删除。
+序列只发送到本机或本服务器上的 SenseRNA 服务，BLAST 临时查询文件在每次任务结束后删除。
 
 ## 主要功能
 
@@ -95,9 +95,9 @@ BLAST 搜索需要本地服务运行。直接打开 `index.html` 无法进行转
 
 ## 页面截图
 
-![RADAR 英文界面](docs/screenshots/radar-en.png)
+![SenseRNA 英文界面](docs/screenshots/radar-en.png)
 
-![RADAR 中文界面](docs/screenshots/radar-zh-CN.png)
+![SenseRNA 中文界面](docs/screenshots/radar-zh-CN.png)
 
 以下为版本记录。文中引用的评分与设计说明文档（RNA_SCORING.md 等）目前不在本仓库中，已改为纯文字。本仓库也不包含 `cli.js`、`scripts/` 与测试文件，因此记录中提到的命令行导出、基因组验证和测试不能直接运行。
 

@@ -1,14 +1,14 @@
-# RADAR RNA Sensor Designer
+# SenseRNA: RNA Programming Sensor Design System
 
 <p align="center"><img src="assets/lifexio-logo.png" alt="LIFEXIO" width="300"></p>
 
 English · [简体中文](README.zh-CN.md)
 
-[Open RADAR](http://119.29.207.251/)
+[Open SenseRNA](http://119.29.207.251/)
 
-RADAR designs endogenous RNA sensors that use ADAR (adenosine deaminase acting on RNA) to edit an A to I site in a target mature RNA. The edit switches on translation of a downstream reporter or effector. The local web interface takes a target sequence, proposes DNA sensor candidates for insertion into an expression vector, and screens each candidate against human or mouse mature transcripts with BLAST+.
+SenseRNA designs endogenous RNA sensors that use ADAR (adenosine deaminase acting on RNA) to edit an A to I site in a target mature RNA. The edit switches on translation of a downstream reporter or effector. The local web interface takes a target sequence, proposes DNA sensor candidates for insertion into an expression vector, and screens each candidate against human or mouse mature transcripts with BLAST+.
 
-RADAR runs entirely on your own machine or server. Target sequences are sent only to the local RADAR server, and BLAST query files are deleted after each job.
+SenseRNA runs entirely on your own machine or server. Target sequences are sent only to the local SenseRNA server, and BLAST query files are deleted after each job.
 
 ## Features
 
@@ -77,9 +77,9 @@ The `deploy/` directory contains a systemd unit, an Nginx template and an enviro
 
 ## Screenshots
 
-![RADAR in English](docs/screenshots/radar-en.png)
+![SenseRNA in English](docs/screenshots/radar-en.png)
 
-![RADAR in Chinese](docs/screenshots/radar-zh-CN.png)
+![SenseRNA in Chinese](docs/screenshots/radar-zh-CN.png)
 
 ## Limitations
 
